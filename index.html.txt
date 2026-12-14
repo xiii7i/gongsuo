@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>宫锁清秋</title>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#2a1714;--wall:#5c1f1a;--wall2:#7d2a22;
+  --paper:#f7ecd6;--paper2:#efe0c2;--paper3:#e6d3ae;
+  --ink:#3a2a1c;--ink2:#6d5840;
+  --red:#8f2424;--red2:#b53a3a;--gold:#c9a050;--gold2:#f0d48a;--gold3:#8a6428;
+  --jade:#3f7a68;--line:#d8c39a;--shadow:rgba(40,20,10,.35);
+  --fs:15px;
+  --font-title:"Ma Shan Zheng","Zhi Mang Xing","STXingkai","华文行楷","Xingkai SC","STKaiti","华文楷体","KaiTi","楷体",serif;
+  --font-body:"Kaiti SC","STKaiti","楷体","KaiTi","Songti SC","STSong","SimSun",serif;
+}
+[data-theme="ink"]{--bg:#262523;--wall:#3b3a37;--wall2:#4f4d49;--paper:#f1efe9;--paper2:#e4e1d8;--paper3:#d5d1c6;--ink:#252422;--ink2:#5a5750;--red:#4a4a4a;--red2:#2e2e2e;--gold:#8b8272;--gold2:#c8bfa8;--gold3:#5d574a;--jade:#4d6b5f;--line:#c9c4b7;}
+[data-theme="jade"]{--bg:#1e2f2a;--wall:#27473d;--wall2:#336052;--paper:#f1f7f2;--paper2:#e0ece4;--paper3:#cfe0d5;--ink:#22352c;--ink2:#526b5f;--red:#2d6a58;--red2:#1e4d3f;--gold:#9a8b4f;--gold2:#d6c98a;--gold3:#6c6233;--jade:#2d6a58;--line:#b9d0c1;}
+[data-theme="purple"]{--bg:#2b1a2e;--wall:#4a2350;--wall2:#65316d;--paper:#f8f1f8;--paper2:#eadbea;--paper3:#dcc5dd;--ink:#322336;--ink2:#644f69;--red:#6a2c6f;--red2:#4d1e52;--gold:#b38a4a;--gold2:#e7c98c;--gold3:#775a2d;--jade:#4d6b7a;--line:#d0bfd4;}
+[data-theme="night"]{--bg:#120f0d;--wall:#241c17;--wall2:#3a2c22;--paper:#221d19;--paper2:#2e2620;--paper3:#3a3028;--ink:#f0e3cd;--ink2:#c3ad8f;--red:#b0423f;--red2:#d4635f;--gold:#c9a050;--gold2:#f3d98f;--gold3:#8a6428;--jade:#5c9c88;--line:#4d3f32;--shadow:rgba(0,0,0,.5);}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{min-height:100%;}
+body{
+  background:
+    radial-gradient(circle at 15% 0%,rgba(201,160,80,.16),transparent 42%),
+    radial-gradient(circle at 85% 100%,rgba(143,36,36,.18),transparent 45%),
+    repeating-linear-gradient(45deg,rgba(255,220,160,.028) 0 2px,transparent 2px 9px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 9px),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:var(--fs);line-height:1.75;
+  display:flex;justify-content:center;
+  padding:10px;
+  overflow-x:hidden;
+}
+/* 背景水墨涂鸦 */
+.doodle{
+  position:fixed;pointer-events:none;z-index:0;opacity:.35;
+  width:130px;height:130px;
+  filter:blur(.3px);
+}
+.doodle.tl{left:-10px;top:-10px;}
+.doodle.br{right:-10px;bottom:-10px;transform:scaleX(-1) rotate(4deg);}
+@media(max-width:700px){.doodle{width:90px;height:90px;opacity:.25;}}
+
+/* 主画框 */
+.app{
+  position:relative;z-index:2;
+  width:100%;max-width:920px;
+  background:var(--paper);
+  border:2px solid var(--gold);
+  border-radius:14px;
+  box-shadow:
+    0 0 0 1px var(--gold3),
+    0 0 0 7px var(--wall),
+    0 0 0 9px var(--gold3),
+    0 18px 50px rgba(0,0,0,.5),
+    inset 0 0 60px rgba(160,110,40,.12);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  min-height:calc(100vh - 20px);
+}
+/* 宣纸纹理 + 水墨晕染 */
+.app::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(60,30,10,.09),transparent 30%),
+    radial-gradient(circle at 88% 82%,rgba(120,30,20,.07),transparent 32%),
+    radial-gradient(circle at 50% 50%,transparent 50%,rgba(50,25,10,.08) 100%),
+    repeating-linear-gradient(0deg,rgba(120,90,50,.03) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,rgba(120,90,50,.02) 0 1px,transparent 1px 6px);
+}
+
+/* 顶部飞檐匾额区 */
+.top{
+  position:relative;z-index:5;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(240,212,138,.15),transparent 60%),
+    linear-gradient(180deg,var(--wall2),var(--wall) 55%,#3d120f);
+  border-bottom:3px double var(--gold);
+  padding:18px 14px 16px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 -8px 16px rgba(0,0,0,.25);
+}
+.top::before,.top::after{
+  content:"";position:absolute;bottom:-13px;width:46px;height:14px;
+  background:linear-gradient(180deg,var(--gold3),transparent);
+  clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);
+  opacity:.9;
+}
+.top::before{left:8px;}
+.top::after{right:8px;}
+/* 顶部梅花枝装饰 */
+.top-branch{
+  position:absolute;left:6px;top:6px;width:70px;height:70px;
+  pointer-events:none;opacity:.7;
+}
+.top-bamboo{
+  position:absolute;right:6px;bottom:2px;width:64px;height:64px;
+  pointer-events:none;opacity:.65;transform:scaleX(-1);
+}
+@media(max-width:480px){
+  .top-branch,.top-bamboo{width:50px;height:50px;opacity:.45;}
+}
+
+/* 花字标题 */
+.title-wrap{text-align:center;position:relative;z-index:3;}
+.title-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;}
+.brush-title{
+  font-family:var(--font-title);
+  font-weight:400;
+  font-size:34px; /* 针对四个字调整 */
+  letter-spacing:6px;
+  line-height:1.05;
+  color:transparent;
+  background:linear-gradient(180deg,#fff6d8 0%,#f3d98f 32%,#c3963f 60%,#8a6428 78%,#f3d98f 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-stroke:1.5px rgba(61,20,13,.85);
+  paint-order:stroke fill;
+  filter:drop-shadow(0 3px 0 rgba(50,15,10,.35)) drop-shadow(0 0 16px rgba(240,212,138,.55));
+  transform:rotate(-1.8deg);
+  padding:0 4px;
+}
+.title-sub{
+  margin-top:8px;
+  font-family:var(--font-title);
+  font-size:13px;
+  letter-spacing:7px;
+  color:rgba(240,212,138,.8);
+  text-shadow:0 1px 0 rgba(0,0,0,.4);
+}
+.seal-mark{
+  display:inline-block;font-family:var(--font-title);
+  background:linear-gradient(180deg,#c14141,#7d1c1c);
+  color:#ffe9cf;
+  font-size:12px;
+  padding:2px 6px 3px;
+  border-radius:3px;
+  letter-spacing:2px;
+  box-shadow:inset 0 0 0 1px rgba(255,220,180,.4),0 2px 5px rgba(0,0,0,.4);
+  transform:rotate(-5deg) translateY(-6px);
+}
+.seal-mark:last-of-type{transform:rotate(5deg) translateY(-6px);}
+@media(max-width:480px){
+  .brush-title{font-size:26px;letter-spacing:4px;-webkit-text-stroke-width:1.2px;}
+  .title-sub{font-size:11px;letter-spacing:4px;}
+  .seal-mark{font-size:10px;padding:1px 4px;letter-spacing:1px;}
+}
+
+/* 顶部按钮 */
+.top-btns{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;gap:6px;z-index:6;}
+@media(max-width:600px){
+  .top-btns{position:static;transform:none;justify-content:center;margin-top:10px;}
+  .top{flex-direction:column;padding-bottom:14px;}
+}
+.tbtn{
+  font-family:var(--font-title);
+  background:linear-gradient(180deg,#f8e6b8,#d9b56a);
+  color:#4a2b10;border:1px solid #7a5620;border-radius:20px;
+  padding:4px 11px 5px;font-size:14px;font-weight:700;
+  cursor:pointer;letter-spacing:2px;
+  box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6);
+}
+.tbtn:active{transform:translateY(1px);}
+
+/* 时间栏卷轴 */
+.timebar{
+  position:relative;z-index:4;
+  margin:12px 14px 0;
+  padding:8px 14px;
+  background:linear-gradient(180deg,var(--paper2),var(--paper3));
+  border:1px solid var(--line);
+  border-left:5px solid var(--gold3);
+  border-right:5px solid var(--gold3);
+  border-radius:4px;
+  box-shadow:0 3px 9px var(--shadow),inset 0 0 18px rgba(160,110,40,.12);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+  font-size:13px;color:var(--ink2);
+}
+.timebar b{color:var(--red);font-family:var(--font-title);}
+.tb-btns{display:flex;gap:5px;flex-wrap:wrap;}
+.tb{
+  font-family:var(--font-title);
+  background:linear-gradient(180deg,#fff7e4,var(--paper2));
+  border:1px solid var(--gold3);color:#5a3c16;
+  padding:2px 9px 3px;border-radius:14px;font-size:13px;cursor:pointer;
+  letter-spacing:1px;
+  box-shadow:0 1px 3px var(--shadow);
+}
+.tb.gold{background:linear-gradient(180deg,#f3d98f,#c9a050);color:#3d2408;font-weight:700;}
+.main{position:relative;z-index:2;flex:1;padding:14px 14px 92px;overflow-y:auto;}
+
+/* 卡片 */
+.card{
+  position:relative;
+  background:
+    radial-gradient(circle at 20% 15%,rgba(255,255,255,.4),transparent 40%),
+    linear-gradient(180deg,var(--paper) 0%,var(--paper2) 100%);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:15px 14px 14px;
+  margin-bottom:14px;
+  box-shadow:0 4px 14px var(--shadow),inset 0 0 30px rgba(170,120,50,.08);
+}
+/* 印章角标 */
+.card::before{
+  content:"印";
+  position:absolute;top:8px;right:8px;
+  width:20px;height:20px;
+  background:rgba(143,36,36,.82);
+  color:#ffe9cf;font-family:var(--font-body);font-size:12px;font-weight:700;
+  line-height:20px;text-align:center;
+  border-radius:3px;
+  box-shadow:inset 0 0 0 1px rgba(255,220,180,.4),0 1px 3px rgba(0,0,0,.3);
+  transform:rotate(4deg);
+  opacity:.88;
+}
+.card::after{
+  content:"";
+  position:absolute;left:8px;top:8px;
+  width:14px;height:14px;
+  border-left:2px solid var(--gold);border-top:2px solid var(--gold);
+  opacity:.55;border-radius:3px 0 0 0;
+}
+.ct{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font-family:var(--font-title);
+  font-size:17px;font-weight:700;color:var(--red);letter-spacing:2px;
+  padding-bottom:8px;margin-bottom:11px;padding-right:22px;
+  border-bottom:1px dashed rgba(160,120,50,.5);
+  position:relative;
+}
+.ct::after{
+  content:"❖";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);
+  background:var(--paper);padding:0 7px;color:var(--gold);font-size:11px;
+}
+.seal{
+  display:inline-block;background:var(--red);color:#ffe9cf;
+  border:1px solid #5f1414;border-radius:3px;
+  padding:1px 6px;font-size:11px;letter-spacing:1px;font-family:var(--font-body);
+  box-shadow:inset 0 0 0 1px rgba(255,220,180,.35);
+  transform:rotate(-2deg);
+}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+@media(max-width:600px){.grid3{grid-template-columns:repeat(2,1fr);}}
+.box{
+  background:linear-gradient(180deg,rgba(255,250,238,.88),rgba(238,224,196,.88));
+  border:1px solid var(--line);border-radius:8px;padding:8px 9px;
+  font-size:13px;box-shadow:inset 0 0 12px rgba(170,120,50,.08);
+  transition:.15s;
+}
+.box.sel{
+  border-color:var(--red);background:linear-gradient(180deg,#fff3dd,#f4dfc0);
+  box-shadow:0 0 0 2px rgba(143,36,36,.25),inset 0 0 16px rgba(201,160,80,.25);
+}
+.box.click{cursor:pointer;}
+.box.click:hover{border-color:var(--gold3);transform:translateY(-1px) rotate(-.3deg);box-shadow:0 4px 12px var(--shadow);}
+.bar{
+  height:6px;background:rgba(90,60,30,.14);border-radius:6px;overflow:hidden;margin-top:4px;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.25);
+}
+.bar i{
+  display:block;height:100%;border-radius:6px;
+  background:linear-gradient(90deg,#8a6428,var(--gold),var(--gold2));
+  box-shadow:0 0 6px rgba(240,212,138,.7);
+}
+
+/* 按钮 */
+.btn{
+  font-family:var(--font-title);
+  background:linear-gradient(180deg,#b53a3a,#7d1c1c);
+  color:#fff3dc;border:1px solid #5f1414;border-radius:9px;
+  padding:8px 15px 9px;font-size:15px;letter-spacing:2px;
+  cursor:pointer;font-weight:700;
+  box-shadow:0 3px 9px rgba(90,20,20,.4),inset 0 1px 0 rgba(255,210,170,.35);
+}
+.btn:active{transform:translateY(1px);}
+.btn.sec{
+  background:linear-gradient(180deg,#fff8e7,var(--paper3));
+  color:#4a3218;border:1px solid var(--gold3);
+  box-shadow:0 2px 6px var(--shadow),inset 0 1px 0 #fff;
+}
+.btn.gold{
+  background:linear-gradient(180deg,#f6dc94,#c3963f);
+  color:#3a2206;border:1px solid #7a561e;
+  box-shadow:0 3px 10px rgba(150,110,40,.4),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.btn.sm{padding:4px 10px 5px;font-size:13px;letter-spacing:1px;}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;}
+
+/* 行动列表 */
+.act{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  background:linear-gradient(180deg,rgba(255,250,238,.92),rgba(236,220,188,.92));
+  border:1px solid var(--line);border-radius:10px;
+  padding:10px 12px;margin-bottom:8px;cursor:pointer;color:var(--ink);
+  font-family:var(--font-body);
+  box-shadow:0 2px 6px rgba(80,50,20,.12);
+  transition:.15s;position:relative;overflow:hidden;
+}
+.act::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--gold2),var(--gold3));opacity:.85;
+}
+.act:hover{border-color:var(--gold3);transform:translateY(-2px) rotate(-.3deg);box-shadow:0 6px 16px var(--shadow);}
+.act b{font-family:var(--font-title);font-size:15px;letter-spacing:1px;color:var(--red);}
+.ico{
+  width:38px;height:38px;border-radius:9px;flex-shrink:0;
+  background:radial-gradient(circle at 30% 25%,#fff8e8,var(--paper3));
+  border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;
+  font-size:20px;box-shadow:inset 0 0 10px rgba(201,160,80,.3);
+}
+/* 人物 */
+.npc{
+  display:flex;gap:11px;align-items:center;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,250,238,.92),rgba(238,224,196,.92));
+  border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:9px;
+  box-shadow:0 3px 9px var(--shadow);transition:.15s;
+}
+.npc:hover{border-color:var(--gold);transform:translateY(-1px) rotate(-.2deg);}
+.ava{
+  width:56px;height:70px;border-radius:8px;overflow:hidden;flex-shrink:0;
+  border:2px solid var(--gold);background:#fff;
+  box-shadow:0 0 0 1px var(--gold3),0 2px 8px rgba(0,0,0,.25);
+}
+.ava svg{width:100%;height:100%;display:block;}
+.tag{
+  display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;
+  background:rgba(201,160,80,.18);border:1px solid rgba(160,120,50,.4);
+  color:#6b4a16;margin:2px 3px 2px 0;font-family:var(--font-body);
+}
+.tag.r{background:rgba(143,36,36,.14);border-color:rgba(143,36,36,.4);color:var(--red);}
+.tag.g{background:rgba(63,122,104,.15);border-color:rgba(63,122,104,.4);color:var(--jade);}
+
+/* 导航 */
+.nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:calc(100% - 20px);max-width:920px;
+  background:linear-gradient(180deg,var(--wall2),var(--wall));
+  border:2px solid var(--gold);border-bottom:none;
+  border-radius:14px 14px 0 0;
+  display:grid;grid-template-columns:repeat(8,1fr);
+  z-index:30;padding:4px 4px 2px;
+  box-shadow:0 -8px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(240,212,138,.4);
+}
+.nav button{
+  background:none;border:none;cursor:pointer;
+  font-family:var(--font-title);
+  color:rgba(255,235,200,.72);font-size:13px;padding:5px 1px 7px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  border-radius:8px;transition:.15s;letter-spacing:1px;
+}
+.nav button .ni{font-size:17px;line-height:1;}
+.nav button.on{
+  color:#3d2408;background:linear-gradient(180deg,var(--gold2),var(--gold));
+  box-shadow:0 0 12px rgba(240,212,138,.5),inset 0 1px 0 #fff;
+  font-weight:700;transform:translateY(-1px);
+}
+
+/* 弹窗 */
+.mask{
+  position:fixed;inset:0;background:rgba(15,8,5,.72);
+  backdrop-filter:blur(2px);
+  z-index:60;display:none;align-items:center;justify-content:center;padding:12px;
+}
+.mask.show{display:flex;}
+.mod{
+  position:relative;width:100%;max-width:680px;max-height:88vh;overflow-y:auto;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(201,160,80,.14),transparent 45%),
+    linear-gradient(180deg,var(--paper),var(--paper2));
+  border:2px solid var(--gold);border-radius:12px;
+  padding:18px 16px 16px;
+  box-shadow:0 0 0 1px var(--gold3),0 22px 60px rgba(0,0,0,.6),inset 0 0 40px rgba(160,110,40,.12);
+  animation:modIn .22s ease;
+}
+@keyframes modIn{from{transform:translateY(14px) scale(.97);opacity:0;}to{transform:none;opacity:1;}}
+.mod::before,.mod::after{
+  content:"";position:absolute;left:14px;right:14px;height:6px;
+  background:repeating-linear-gradient(90deg,var(--gold3) 0 10px,transparent 10px 18px);
+  opacity:.55;
+}
+.mod::before{top:6px;}
+.mod::after{bottom:6px;}
+.mod h3{
+  font-family:var(--font-title);
+  font-size:19px;color:var(--red);letter-spacing:2px;font-weight:700;
+  border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px;
+  padding-right:26px;
+}
+.close{
+  position:absolute;right:11px;top:9px;background:none;border:none;
+  font-size:22px;color:var(--ink2);cursor:pointer;line-height:1;
+}
+.story{white-space:pre-wrap;line-height:1.95;margin:9px 0;font-family:var(--font-body);}
+.ch{
+  display:block;width:100%;text-align:left;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,250,238,.92),rgba(236,220,188,.92));
+  border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:9px;padding:10px 12px;margin-bottom:8px;
+  font-family:var(--font-body);font-size:14px;color:var(--ink);
+  box-shadow:0 2px 7px rgba(80,50,20,.12);transition:.15s;
+}
+.ch:hover{border-color:var(--red);border-left-color:var(--red);transform:translateX(3px);}
+.toast{
+  position:fixed;top:74px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(180deg,#3a1310,#240b09);
+  color:var(--gold2);border:1px solid var(--gold);
+  padding:6px 18px 7px;border-radius:20px;font-size:14px;letter-spacing:2px;
+  font-family:var(--font-title);
+  z-index:99;opacity:0;pointer-events:none;transition:.25s;
+  box-shadow:0 6px 18px rgba(0,0,0,.5);
+  max-width:90%;text-align:center;
+}
+.toast.show{opacity:1;}
+.divider{
+  text-align:center;color:var(--gold3);font-size:13px;letter-spacing:6px;margin:12px 0 8px;
+  font-family:var(--font-title);
+  position:relative;
+}
+.divider::before,.divider::after{
+  content:"";position:absolute;top:50%;width:26%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+.divider::before{left:4%;}
+.divider::after{right:4%;transform:scaleX(-1);}
+.chip{
+  background:linear-gradient(180deg,rgba(255,250,238,.9),rgba(238,224,196,.9));
+  border:1px solid var(--line);border-radius:8px;padding:6px 8px;
+  font-size:12px;cursor:pointer;transition:.15s;
+  font-family:var(--font-body);
+}
+.chip:hover{border-color:var(--gold3);}
+.chip.sel{border-color:var(--gold);background:linear-gradient(180deg,#fff6df,#f0dcb4);box-shadow:0 0 0 2px rgba(201,160,80,.3);}
+canvas{border:3px double var(--gold3);border-radius:8px;background:#e8cf9b;touch-action:none;max-width:100%;box-shadow:0 6px 18px var(--shadow);}
+.small{font-size:12.5px;color:var(--ink2);font-family:var(--font-body);}
+.portrait-frame{
+  position:relative;width:96px;height:118px;flex-shrink:0;
+  border:2px solid var(--gold);border-radius:10px;padding:3px;
+  background:linear-gradient(180deg,#fff8e9,#e6d3ae);
+  box-shadow:0 0 0 1px var(--gold3),0 5px 14px var(--shadow);
+}
+.portrait-frame .inner{width:100%;height:100%;border-radius:6px;overflow:hidden;border:1px solid var(--gold3);}
+.portrait-frame .inner svg{width:100%;height:100%;display:block;}
+.portrait-frame::after{
+  content:"❖";position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);
+  background:var(--red);color:#ffe9cf;font-size:10px;
+  padding:0 6px;border-radius:3px;border:1px solid #5f1414;
+}
+.hr{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:10px 0;}
+::-webkit-scrollbar{width:7px;height:7px;}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--gold3));border-radius:6px;}
+::-webkit-scrollbar-track{background:rgba(90,60,30,.12);}
+/* 创建页标题额外放大 */
+#create .title-row{padding:6px 0 2px;}
+#create .brush-title{font-size:38px;letter-spacing:10px;}
+@media(max-width:480px){#create .brush-title{font-size:30px;letter-spacing:6px;}}
+</style>
+</head>
+<body>
+
+<!-- 页面四角水墨涂鸦 -->
+<div class="doodle tl">
+  <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M8 112 Q30 78 46 58 T86 18" fill="none" stroke="#3a1d12" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>
+    <path d="M40 62 Q30 46 36 40" fill="none" stroke="#3a1d12" stroke-width="1.6"/>
+    <path d="M52 46 Q44 30 52 24" fill="none" stroke="#3a1d12" stroke-width="1.6"/>
+    <circle cx="34" cy="40" r="5" fill="#b53a3a" opacity=".85"/>
+    <circle cx="30" cy="34" r="4" fill="#b53a3a" opacity=".7"/>
+    <circle cx="40" cy="34" r="3.4" fill="#b53a3a" opacity=".8"/>
+    <circle cx="50" cy="24" r="4.6" fill="#b53a3a" opacity=".85"/>
+    <circle cx="56" cy="20" r="3.2" fill="#b53a3a" opacity=".7"/>
+    <circle cx="46" cy="20" r="3.4" fill="#b53a3a" opacity=".8"/>
+    <path d="M84 20 Q78 14 86 10" fill="none" stroke="#3a1d12" stroke-width="1.4"/>
+    <circle cx="86" cy="9" r="3.6" fill="#b53a3a" opacity=".75"/>
+  </svg>
+</div>
+<div class="doodle br">
+  <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M40 10 Q46 50 42 100" fill="none" stroke="#3f7a68" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <path d="M62 30 Q54 44 58 60" fill="none" stroke="#3f7a68" stroke-width="1.6"/>
+    <path d="M42 40 Q28 32 20 42 Q32 46 42 40 Z" fill="#3f7a68" opacity=".75"/>
+    <path d="M42 58 Q26 52 18 62 Q30 66 42 58 Z" fill="#3f7a68" opacity=".65"/>
+    <path d="M42 76 Q28 72 20 82 Q32 86 42 76 Z" fill="#3f7a68" opacity=".6"/>
+    <path d="M62 44 Q76 36 88 42 Q76 50 62 44 Z" fill="#3f7a68" opacity=".7"/>
+    <path d="M60 62 Q74 56 84 64 Q72 70 60 62 Z" fill="#3f7a68" opacity=".55"/>
+    <circle cx="96" cy="80" r="5" fill="#8f2424" opacity=".6"/>
+    <circle cx="100" cy="92" r="3" fill="#8f2424" opacity=".4"/>
+  </svg>
+</div>
+
+<div class="app">
+  <div class="top">
+    <!-- 顶部梅花枝 -->
+    <svg class="top-branch" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 112 Q26 84 40 66 T76 24" fill="none" stroke="#1c0d06" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+      <path d="M36 66 Q28 54 34 50" fill="none" stroke="#1c0d06" stroke-width="1.2" opacity=".6"/>
+      <circle cx="34" cy="50" r="3.8" fill="#c44a4a" opacity=".9"/>
+      <circle cx="30" cy="44" r="2.8" fill="#c44a4a" opacity=".75"/>
+      <circle cx="38" cy="44" r="2.6" fill="#c44a4a" opacity=".8"/>
+      <circle cx="74" cy="24" r="3.6" fill="#c44a4a" opacity=".85"/>
+      <circle cx="80" cy="20" r="2.6" fill="#c44a4a" opacity=".7"/>
+    </svg>
+    <!-- 顶部竹叶 -->
+    <svg class="top-bamboo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 12 Q46 50 42 104" fill="none" stroke="#3f7a68" stroke-width="2.4" stroke-linecap="round" opacity=".65"/>
+      <path d="M42 36 Q24 28 16 40 Q32 44 42 36 Z" fill="#3f7a68" opacity=".7"/>
+      <path d="M42 58 Q24 52 16 64 Q32 68 42 58 Z" fill="#3f7a68" opacity=".6"/>
+      <path d="M42 80 Q26 76 18 88 Q32 92 42 80 Z" fill="#3f7a68" opacity=".55"/>
+      <path d="M62 44 Q78 36 92 44 Q78 52 62 44 Z" fill="#3f7a68" opacity=".6"/>
+      <path d="M60 66 Q76 60 88 68 Q74 74 60 66 Z" fill="#3f7a68" opacity=".5"/>
+    </svg>
+
+    <div class="title-wrap">
+      <div class="title-row">
+        <span class="seal-mark">深宫</span>
+        <h1 class="brush-title">宫锁清秋</h1>
+        <span class="seal-mark">权谋</span>
+      </div>
+      <p class="title-sub">— 深 宫 权 谋 录 · 百 态 人 生 —</p>
+    </div>
+
+    <div class="top-btns">
+      <button class="tbtn" id="bgmBtn" onclick="toggleBGM()">♪ 乐</button>
+      <button class="tbtn" onclick="openSettings()">⚙ 设</button>
+    </div>
+  </div>
+
+  <div id="shell" style="display:none;flex:1;display:flex;flex-direction:column;">
+    <div class="timebar" id="timebar"></div>
+    <div class="main" id="view"></div>
+  </div>
+
+  <div id="create" style="padding:16px 14px 28px;"></div>
+
+  <div class="nav" id="nav" style="display:none;">
+    <button onclick="go('home')" data-v="home"><span class="ni">🏯</span>殿宇</button>
+    <button onclick="go('map')" data-v="map"><span class="ni">🗺️</span>舆图</button>
+    <button onclick="go('npc')" data-v="npc"><span class="ni">👤</span>人际</button>
+    <button onclick="go('intrigue')" data-v="intrigue"><span class="ni">⚔️</span>宫斗</button>
+    <button onclick="go('plot')" data-v="plot"><span class="ni">📜</span>主线</button>
+    <button onclick="go('family')" data-v="family"><span class="ni">🌿</span>族谱</button>
+    <button onclick="go('log')" data-v="log"><span class="ni">📖</span>纪事</button>
+    <button onclick="openSettings()"><span class="ni">⚙️</span>设置</button>
+  </div>
+</div>
+
+<div class="mask" id="mask"><div class="mod" id="mod"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ 基础 ============ */
+const SAVE='gongsuo_v1',CFG='gongsuo_cfg_v1';
+const KEYS=['气质','外貌','身高','体重','城府','智慧','家世','琴艺','棋艺','诗书','丹青','骑射','女红','舞蹈','心计'];
+const MAX=500;
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const P=a=>a[Math.floor(Math.random()*a.length)];
+const C=(v,a,b)=>Math.max(a,Math.min(b,v));
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800);}
+function hstr(s){let h=0;for(let i=0;i<s.length;i++)h=((h<<5)-h+s.charCodeAt(i))|0;return Math.abs(h);}
+
+/* ============ 设置 ============ */
+let cfg={theme:'',fs:15,vol:.35,api:false,url:'https://api.openai.com/v1/chat/completions',key:'',model:'gpt-4o-mini',apiPlot:false,apiNpc:false};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(CFG)||'{}'));}catch(e){}
+function applyCfg(){
+  document.documentElement.setAttribute('data-theme',cfg.theme||'');
+  document.documentElement.style.setProperty('--fs',cfg.fs+'px');
+  if(gain)gain.gain.value=cfg.vol*.25;
+  localStorage.setItem(CFG,JSON.stringify(cfg));
+}
+
+/* ============ 古风 BGM ============ */
+let ac=null,gain=null,playing=false,timer=null;
+const NOTES=[261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99,880];
+function initAc(){
+  if(ac)return;
+  ac=new(window.AudioContext||window.webkitAudioContext)();
+  gain=ac.createGain();gain.gain.value=cfg.vol*.25;gain.connect(ac.destination);
+}
+function note(f,t,d=1.7,v=.3){
+  if(!ac)return;
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type='triangle';o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);
+  g.gain.exponentialRampToValueAtTime(.001,t+d);
+  o.connect(g);g.connect(gain);o.start(t);o.stop(t+d);
+}
+function loopBgm(){
+  if(!playing||!ac)return;
+  const now=ac.currentTime+.05;let idx=R(0,4);
+  for(let i=0;i<8;i++){
+    if(Math.random()<.85){idx=C(idx+P([-2,-1,1,2,0]),0,9);note(NOTES[idx],now+i*.52,1.8,.28);}
+    if(i%4===0)note(NOTES[0]/2,now+i*.52,2.6,.2);
+  }
+}
+function toggleBGM(){
+  initAc();
+  if(ac.state==='suspended')ac.resume();
+  playing=!playing;
+  $('bgmBtn').textContent=playing?'♫ 乐':'♪ 乐';
+  if(playing){loopBgm();timer=setInterval(loopBgm,4200);}else clearInterval(timer);
+}
+
+/* ============ 古风立绘 ============ */
+function svgAva(seed,g='female',robe){
+  const h=hstr(seed);
+  const skins=['#fce8d5','#f8dcc4','#f3d0b5'];
+  const hairs=['#1c1613','#2b211b','#33261e'];
+  const sk=skins[h%3],hr=hairs[(h>>3)%3];
+  const rb=robe||['#8f2424','#3f7a68','#6b4d7e','#2c4a70','#a6782c','#7a3b4e','#4a4a4a','#2f5d62'][h%8];
+  const fem=g!=='male',eye=(h>>6)%4,mouth=(h>>8)%3,pin=(h>>10)%3;
+  return `<svg viewBox="0 0 150 190" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="bg${h}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fbf3e3"/><stop offset="100%" stop-color="#e6d2b0"/></linearGradient></defs>
+  <rect width="150" height="190" fill="url(#bg${h})"/>
+  <circle cx="75" cy="78" r="56" fill="rgba(201,160,80,.12)"/>
+  <path d="M18,190 Q30,126 75,120 Q120,126 132,190 Z" fill="${rb}" stroke="rgba(0,0,0,.18)"/>
+  <path d="M55,124 L75,155 L95,124" fill="none" stroke="rgba(255,240,210,.7)" stroke-width="3"/>
+  <path d="M60,190 L75,160 L90,190" fill="rgba(255,245,225,.22)"/>
+  <rect x="66" y="104" width="18" height="20" rx="6" fill="${sk}"/>
+  ${fem?`<path d="M34,78 Q32,24 75,22 Q118,24 116,78 L120,146 Q95,155 75,150 Q55,155 30,146 Z" fill="${hr}"/>`
+       :`<path d="M40,74 Q40,24 75,22 Q110,24 110,74 L108,102 L42,102 Z" fill="${hr}"/>`}
+  <ellipse cx="75" cy="78" rx="27" ry="33" fill="${sk}" stroke="rgba(120,80,50,.22)"/>
+  ${fem?`<path d="M48,55 Q44,85 49,112 Q42,85 46,58 Z M102,55 Q106,85 101,112 Q108,85 104,58 Z" fill="${hr}"/>`
+       :`<path d="M48,52 Q45,75 49,95 Q43,75 47,55 Z M102,52 Q105,75 101,95 Q107,75 103,55 Z" fill="${hr}"/>`}
+  ${fem?`
+    <ellipse cx="75" cy="27" rx="20" ry="13" fill="${hr}"/>
+    <ellipse cx="51" cy="38" rx="11" ry="14" fill="${hr}"/>
+    <ellipse cx="99" cy="38" rx="11" ry="14" fill="${hr}"/>
+    ${pin===0?`<line x1="48" y1="32" x2="102" y2="24" stroke="#e0bd62" stroke-width="2.5"/><circle cx="102" cy="24" r="4" fill="#b53a3a"/>`:''}
+    ${pin===1?`<circle cx="75" cy="19" r="5" fill="#e0bd62"/><line x1="75" y1="19" x2="92" y2="9" stroke="#e0bd62" stroke-width="1.6"/><circle cx="93" cy="8" r="2.5" fill="#3f7a68"/>`:''}
+    ${pin===2?`<path d="M60,23 Q75,11 90,23" fill="none" stroke="#e0bd62" stroke-width="2.5"/><circle cx="75" cy="15" r="4" fill="#3f7a68"/>`:''}
+  `:`
+    <path d="M56,26 L75,12 L94,26 Z" fill="${hr}"/>
+    <rect x="65" y="10" width="20" height="10" rx="2" fill="#e0bd62"/>
+    <circle cx="75" cy="7" r="3.5" fill="#3f7a68"/>
+  `}
+  <path d="M56,68 Q64,64 71,68 M79,68 Q86,64 94,68" fill="none" stroke="#3b2a20" stroke-width="2" stroke-linecap="round"/>
+  ${eye===0?`<ellipse cx="63" cy="77" rx="5" ry="3.2" fill="#2b1d16"/><circle cx="64.5" cy="76.2" r="1" fill="#fff"/><ellipse cx="87" cy="77" rx="5" ry="3.2" fill="#2b1d16"/><circle cx="88.5" cy="76.2" r="1" fill="#fff"/>`
+  :eye===1?`<path d="M57,77 Q63,72 69,77 Q63,80 57,77 Z" fill="#2b1d16"/><circle cx="63" cy="76.5" r="1" fill="#fff"/><path d="M81,77 Q87,72 93,77 Q87,80 81,77 Z" fill="#2b1d16"/><circle cx="87" cy="76.5" r="1" fill="#fff"/>`
+  :eye===2?`<path d="M57,78 Q63,73 70,77" fill="none" stroke="#2b1d16" stroke-width="2.2"/><path d="M80,77 Q87,73 93,78" fill="none" stroke="#2b1d16" stroke-width="2.2"/>`
+  :`<ellipse cx="63" cy="77" rx="4.2" ry="4" fill="#3d2b1f"/><circle cx="62" cy="75.5" r="1.2" fill="#fff"/><ellipse cx="87" cy="77" rx="4.2" ry="4" fill="#3d2b1f"/><circle cx="86" cy="75.5" r="1.2" fill="#fff"/>`}
+  <path d="M75,80 L74,87 L77,87" fill="none" stroke="rgba(140,90,60,.42)" stroke-width="1.2"/>
+  <ellipse cx="54" cy="86" rx="6" ry="3" fill="rgba(210,110,110,.2)"/>
+  <ellipse cx="96" cy="86" rx="6" ry="3" fill="rgba(210,110,110,.2)"/>
+  ${mouth===0?`<path d="M70,96 Q75,99 80,96 Q75,93 70,96 Z" fill="#c25b5b"/>`
+  :mouth===1?`<path d="M71,96 Q75,98 79,96" fill="none" stroke="#c25b5b" stroke-width="2.2" stroke-linecap="round"/>`
+  :`<path d="M69,96 Q75,102 81,96 Q75,94 69,96 Z" fill="#b54545"/>`}
+  ${fem?`<circle cx="47" cy="86" r="2.2" fill="#e0bd62"/><circle cx="103" cy="86" r="2.2" fill="#e0bd62"/>`:''}
+  </svg>`;
+}
+
+/* ============ 数据池 ============ */
+const SUR=['沈','姜','裴','萧','顾','陆','温','苏','宋','崔','卢','郑','卫','岑','晏','上官','慕容','赫连','尉迟','薛','柳','傅','容','秦','越','阮','纪','虞','霍','商','祁','慕','荀'];
+const MN=['疏砚','清晏','明微','承璟','长赢','怀瑾','知非','鹤卿','元朗','听澜','青梧','照野','既白','星阑','霜序','岁寒','栖迟','寻真','不器','观棋','鹿鸣','嘉树','清欢','临渊','云朔','景玄','修远','子墨','玉衡','九思','凌川','扶摇','玄度','止戈','青冥','灵均'];
+const FN=['昭宁','云舒','枕月','绛雪','令仪','含章','静姝','曼卿','流徽','疏影','清漪','晚棠','知夏','南枝','初霁','望舒','鸣鸾','玉笙','蘅芜','妙音','锦书','素问','青鸾','绛珠','雪见','兰因','蕙质','若水','采薇','婉柔','静婉','月华','念慈','谷雨','白露','惊蛰'];
+const PERS=['清冷孤傲','温润腹黑','笑面藏刀','佛系咸鱼','野心勃勃','重情偏执','玩世不恭','古板守礼','跳脱机敏','阴郁深沉','外柔内刚','白切黑','稳重老成','傲娇嘴硬'];
+const SPEC=['穿越者·现代社畜','穿越者·医学生','穿越者·历史系','重生者·前世惨死','拥有读心系统','绑定宫斗攻略系统','异世灵魂','失忆质子','隐世高手','女扮男装','先知预言家'];
+const ORIGINS=[
+ {n:'一品文官嫡长女',f:380,d:'太傅府嫡出，名门望族，满腹诗书。'},
+ {n:'一品文官庶女',f:260,d:'太傅府庶出，处处受制却心志坚忍。'},
+ {n:'六品武将嫡女',f:300,d:'将门嫡女，通骑射，性情飒爽。'},
+ {n:'六品武将庶女',f:190,d:'武将府庶女，善弓马亦通女红。'},
+ {n:'江南首富嫡女',f:240,d:'家资巨万，银钱打点最是灵通。'},
+ {n:'没落书香门第女',f:140,d:'祖上清贵，门庭冷落，气质清冷。'},
+ {n:'太医院世家之女',f:210,d:'通晓药理毒理，宫中防身有术。'},
+ {n:'边关将门孤女',f:170,d:'父兄战死，孤身入京，骑射绝伦。'},
+ {n:'掖庭罪臣之女',f:80,d:'家族获罪没入掖庭，深沉隐忍。'}
+];
+const ROUTES=[
+ {id:'xiunv',n:'秀女线',t:'待选秀女',d:'经选秀入宫，从答应攀至凤位。'},
+ {id:'gongnv',n:'宫女线',t:'三等宫女',d:'起于微末，由尚宫局或承宠逆袭。'},
+ {id:'heqin',n:'和亲线',t:'和亲侍妾',d:'远嫁塞外异邦，周旋于权谋草原。'},
+ {id:'guinv',n:'贵女线',t:'世家贵女',d:'世家入宫伴读或入王府，起点高暗箭多。'},
+ {id:'jianghu',n:'江湖线',t:'江湖暗探',d:'身怀绝技潜入深宫，游走正邪之间。'}
+];
+const TRAITS=[
+ {n:'祸水红颜',b:0,d:'外貌+80 气质+25',fn:s=>{s.外貌+=80;s.气质+=25;}},
+ {n:'谪仙降世',b:0,d:'气质+90 诗书+30',fn:s=>{s.气质+=90;s.诗书+=30;}},
+ {n:'慧心巧思',b:0,d:'智慧+70 城府+30',fn:s=>{s.智慧+=70;s.城府+=30;}},
+ {n:'天生凤命',b:0,d:'家世+60 心计+40',fn:s=>{s.家世+=60;s.心计+=40;}},
+ {n:'过目不忘',b:0,d:'诗书+50 智慧+40',fn:s=>{s.诗书+=50;s.智慧+=40;}},
+ {n:'百毒不侵',b:0,d:'抗毒 心计+20',fn:s=>{s.心计+=20;}},
+ {n:'玲珑心窍',b:0,d:'心计+65 城府+25',fn:s=>{s.心计+=65;s.城府+=25;}},
+ {n:'赛雪欺霜',b:0,d:'外貌+60 气质+20',fn:s=>{s.外貌+=60;s.气质+=20;}},
+ {n:'书香门第',b:0,d:'诗书+45 丹青+35 家世+20',fn:s=>{s.诗书+=45;s.丹青+=35;s.家世+=20;}},
+ {n:'将门虎女',b:0,d:'骑射+80',fn:s=>{s.骑射+=80;}},
+ {n:'琴心剑胆',b:0,d:'琴艺+70 骑射+30',fn:s=>{s.琴艺+=70;s.骑射+=30;}},
+ {n:'舞倾天下',b:0,d:'舞蹈+85 气质+30',fn:s=>{s.舞蹈+=85;s.气质+=30;}},
+ {n:'丹青妙手',b:0,d:'丹青+80 诗书+25',fn:s=>{s.丹青+=80;s.诗书+=25;}},
+ {n:'棋道圣手',b:0,d:'棋艺+85 智慧+35',fn:s=>{s.棋艺+=85;s.智慧+=35;}},
+ {n:'巧手天工',b:0,d:'女红+85 心计+15',fn:s=>{s.女红+=85;s.心计+=15;}},
+ {n:'穿越之魂',b:0,d:'智慧+50 心计+40',fn:s=>{s.智慧+=50;s.心计+=40;}},
+ {n:'大器晚成',b:0,d:'每年成长更高',fn:s=>{s.智慧+=20;s.城府+=20;}},
+ {n:'体弱多病',b:1,d:'负面：城府-30 返1点',fn:s=>{s.城府=Math.max(5,s.城府-30);}},
+ {n:'心直口快',b:1,d:'负面：城府-40 返1点',fn:s=>{s.城府=Math.max(5,s.城府-40);}},
+ {n:'出身微寒',b:1,d:'负面：家世-100 返1点',fn:s=>{s.家世=Math.max(10,s.家世-100);}},
+ {n:'不善言辞',b:1,d:'负面：诗书-25 返1点',fn:s=>{s.诗书=Math.max(0,s.诗书-25);}},
+ {n:'优柔寡断',b:1,d:'负面：智慧-30 返1点',fn:s=>{s.智慧=Math.max(5,s.智慧-30);}},
+ {n:'貌不惊人',b:1,d:'负面：外貌-60 城府+20',fn:s=>{s.外貌=Math.max(0,s.外貌-60);s.城府+=20;}},
+ {n:'手拙',b:1,d:'负面：女红-60 琴艺-30',fn:s=>{s.女红=Math.max(0,s.女红-60);s.琴艺=Math.max(0,s.琴艺-30);}}
+];
+const LOCS=[
+ {id:'palace',n:'坤宁正殿',i:'🏯',acts:['请安立规矩','殿前侍奉','探听中宫风声']},
+ {id:'ci',n:'慈宁宫',i:'🕯️',acts:['陪太后礼佛','逗弄御猫','侍疾奉药']},
+ {id:'garden',n:'御花园',i:'🌸',acts:['赏花扑蝶','秋千琴会','寻幽探秘']},
+ {id:'pool',n:'太液池',i:'🌊',acts:['泛舟采莲','池畔垂钓','放河灯祈愿']},
+ {id:'lib',n:'藏书阁',i:'📚',acts:['研读古籍','临帖习字','整理秘档']},
+ {id:'work',n:'尚功局',i:'🧵',acts:['研习女红','裁制新衣','听宫女闲话']},
+ {id:'med',n:'太医院',i:'🌿',acts:['请教药理','抓药调理','翻看医案']},
+ {id:'astro',n:'玄清观',i:'🔮',acts:['摇签问卜','观星测运','窥探心声']},
+ {id:'market',n:'内务府',i:'💰',acts:['变卖绣品','打点内侍','购置珍玩']},
+ {id:'arena',n:'演武场',i:'🏹',acts:['练习骑射','切磋武艺','暗察禁军']},
+ {id:'cold',n:'冷宫偏苑',i:'🍂',acts:['探访废妃','寻找旧物','夜探冷宫']},
+ {id:'study',n:'文华殿',i:'🖌️',acts:['旁听讲学','与太傅论道','品评书画']}
+];
+const EVT=[
+ '太后心爱的狸奴跑丢了，满宫寻找','假山后拾到一封未署名的洒金密信','园中捡到一枚刻着半句古诗的羊脂玉佩',
+ '御膳房送错一盅燕窝，似加了不该加的料','夜雨廊下偶遇宫人递来干净帕子','藏书阁翻出前朝医毒杂记',
+ '太液池画舫听见嬷嬷议论某妃嫔身世','尚功局绣线被人剪断一截','演武场禁军教头偶然瞥你一眼',
+ '宫市有人低价兜售古怪香粉','太后念珠散了，你俯身拾起','玄清观老道看你面相说“贵不可言，慎之”',
+ '冷宫墙头飘出求救纸鸢','小太监塞银子求你美言','夜间风吹灭灯烛，窗外似有人影',
+ '文华殿外听太傅辩《盐铁论》','太医院药童打翻药篓滚出毒材','池边钓上系红绳的木匣内有碎银',
+ '宫道流言说紫微星暗主后宫不宁','秋千架上落着金步摇','内务府贡缎让你先挑','听闻某嫔妃打听你起居',
+ '偶得前朝状元古砚','茶楼听书讲深宫秘辛','慈宁宫御猫跳你膝头太后莞尔','暴雨塌墙露出旧信笺',
+ '月下抚琴有箫声相和','宫女议论你仪态话里带刺','演武场捡到“玄甲”军牌','香炉灰烬现奇纹天机示警',
+ '藏书阁失窃边关舆图禁军盘查','女红被尚宫夸赞赏银镯','年轻太医诊脉指尖微凉','宫道被泼桐油幸有防备',
+ '御花园并蒂莲盛开祥瑞','夜梦立于金銮殿前','旧医案现解毒古方','放河灯捞起陌生莲花灯',
+ '冷宫废妃隔窗递出干饼','文华殿皇子抛来弹珠','内务府账册有涂改痕迹','风传陛下近日脾胃不适',
+ '香囊香料被换成劣品','太后赏素点心清甜','顶楼飘下空白宣纸落墨显形','骑射正中红心禁军侧目',
+ '古玩摊发现失窃案玉扣','夜巡禁军换防提前','签筒摇出上上签批语玄妙','送来新摘荔枝下压空白花笺',
+ '柳树下埋着孩童拨浪鼓','旧织机下现宫装品级秘录','假山后听太监嘀咕某主子失势','太医院焚烧药材异香',
+ '枯井旁捡到带血银簪','书画课水墨被赞林下之风','午后梦见锦鲤入怀','热茶浮着夹竹桃叶',
+ '演武场捡到宫防图残页','慈宁宫彻夜诵经似有烦心事','内务府新管事太监目光锐利'
+];
+const WEA=['微雨','薄雾','晴昼','落雪','晚风','月夜','晨露','暮雪','霜晨'];
+const PLOTS={
+ xiunv:[
+  {t:'第一章·初入宫闱',x:'贞元选秀殿选之日，你立于众秀女中，前方是皇后与太后。',c:[['刻意收敛锋芒低眉顺眼',{城府:5,心计:3}],['抚琴《高山流水》惊艳四座',{琴艺:15,气质:8,外貌:5}],['暗中递银子打点掌事太监',{心计:8,城府:6}]]},
+  {t:'第二章·承宠风波',x:'终得帝召，然合卺酒散发极淡苦杏仁味。',c:[['假装不胜酒力泼落',{城府:10,心计:8}],['面不改色饮下后服解毒丸',{心计:12,智慧:6}],['笑言酒凉请陛下先饮',{气质:10,心计:15}]]},
+  {t:'第三章·巫蛊疑云',x:'宫中现扎针木偶，写着你生辰八字。',c:[['自请禁足彻查以证清白',{城府:12,心计:10}],['先发制人栽赃贵妃',{城府:18,心计:18}],['请太后出面调停',{气质:10,心计:12}]]},
+  {t:'第四章·九重凤位',x:'中宫虚悬，你握有定鼎筹码面临抉择。',c:[['以子嗣贤名请封中宫',{气质:20,家世:20}],['联合母族权臣发动宫变',{城府:30,心计:25}],['急流勇退携心爱之人远遁',{气质:15,心计:10}]]}
+ ],
+ gongnv:[
+  {t:'第一章·尚宫试炼',x:'尚功局大宫女选拔，限时完成双面绣。',c:[['稳扎稳打按规矩完成',{女红:12,城府:5}],['改良针法技惊四座',{女红:18,智慧:8}],['观察他人借力打力',{心计:10,城府:8}]]},
+  {t:'第二章·御前献茶',x:'调往御前奉茶，近身机会亦步步杀机。',c:[['谨言慎行只做本分',{城府:8,智慧:6}],['借茶艺论道引帝侧目',{气质:12,诗书:8}],['与御前总管结义互通消息',{心计:12,城府:10}]]},
+  {t:'第三章·晋升之阶',x:'贵人要你递投名状揭发嫔妃私通外臣。',c:[['答应并搜伪证借势上位',{心计:18,城府:15}],['假意应承两头下注',{智慧:15,城府:12}],['拒绝并转投冷宫废妃',{气质:10,心计:8}]]},
+  {t:'第四章·凤袍加身',x:'你已握尚宫局与半壁人脉，何去何从？',c:[['执掌凤印成六宫都总管',{心计:20,城府:15}],['承宠封妃改换门庭',{外貌:20,气质:15}],['扶持幼皇子做幕后太后',{智慧:25,城府:20}]]}
+ ],
+ heqin:[
+  {t:'第一章·辞京北上',x:'和亲队伍行至雁门关外，陪嫁队混入细作。',c:[['不动声色暗中排查',{城府:8,智慧:6}],['借故换车金蝉脱壳',{心计:10,骑射:6}],['将计就计引蛇出洞',{智慧:12,城府:8}]]},
+  {t:'第二章·异域争锋',x:'入王庭，诸妃皆出身草原大族虎视眈眈。',c:[['以诗书礼乐教化贵族',{诗书:15,气质:10}],['纵马弯弓震慑诸部',{骑射:18,心计:10}],['暗联异国使臣与国师',{心计:15,城府:12}]]},
+  {t:'第三章·王庭惊变',x:'老王病重诸子争位，你腹中已有子嗣。',c:[['扶持长子垂帘听政',{智慧:18,城府:15}],['与母国大将军里应外合',{骑射:15,心计:20}],['携子归返中原为质',{气质:15,智慧:12}]]}
+ ],
+ guinv:[
+  {t:'第一章·诗会扬名',x:'曲水流觞，有人故意泼酒在你裙裾。',c:[['淡然一笑吟诗解围',{诗书:15,气质:10}],['当场绣补化腐朽为神奇',{女红:15,智慧:8}],['反唇相讥立威人前',{心计:12,城府:8}]]},
+  {t:'第二章·王府暗局',x:'赐婚嫁入王府，却闻新郎早心有所属。',c:[['以退为进稳坐正妃位',{城府:12,心计:10}],['调查心上人真实身份',{智慧:12,心计:10}],['大闹喜堂转而入宫',{气质:12,心计:8}]]},
+  {t:'第三章·储位之争',x:'藩王与太子水火不容，家族卷入弹劾。',c:[['弃车保帅大义灭亲',{心计:20,城府:15}],['集太子罪证助夫君夺嫡',{智慧:18,城府:15}],['两边斡旋壁上观',{智慧:15,气质:10}]]}
+ ],
+ jianghu:[
+  {t:'第一章·潜伏入宫',x:'奉师门之命入宫寻前朝遗宝，被暗卫盯上。',c:[['露轻功遁走',{骑射:12,心计:8}],['伪装柔弱宫婢蒙混',{城府:10,心计:8}],['与暗卫统领秘密交易',{心计:12,智慧:10}]]},
+  {t:'第二章·毒计连环',x:'江湖仇家追入宫，借争斗在井中下毒。',c:[['以毒攻毒追查下毒人',{智慧:15,心计:12}],['舍身试毒救太后',{气质:18,城府:5}],['坐山观虎斗顺手取宝',{城府:15,心计:10}]]},
+  {t:'第三章·归去来兮',x:'遗宝牵涉皇权隐秘，朝野皆伸橄榄枝。',c:[['献宝归朝受封郡主',{家世:25,气质:15}],['毁宝绝患浪迹天涯',{心计:20,骑射:15}],['与可攻略之人另立新朝',{城府:25,智慧:20}]]}
+ ]
+};
+
+/* ============ 状态 ============ */
+let state=null,view='home',cd={route:'xiunv',origin:0,base:{},traits:[],pts:3,name:'林晚棠'};
+function rollBase(){
+  cd.base={};
+  KEYS.forEach(k=>{
+    if(k==='身高')cd.base[k]=R(155,172);
+    else if(k==='体重')cd.base[k]=R(42,58);
+    else if(k==='家世')cd.base[k]=ORIGINS[cd.origin].f+R(-15,25);
+    else cd.base[k]=R(20,85);
+  });
+}
+function calcStats(){
+  const s={...cd.base};
+  s.家世=ORIGINS[cd.origin].f+Math.floor((cd.base.家世-250)/5);
+  cd.traits.forEach(i=>TRAITS[i].fn(s));
+  KEYS.forEach(k=>{if(k!=='身高'&&k!=='体重')s[k]=C(Math.round(s[k]),0,MAX);});
+  return s;
+}
+function renderCreate(){
+  if(!cd.base.气质)rollBase();
+  const st=calcStats();
+  $('create').innerHTML=`
+  <div class="title-wrap" style="margin:6px 0 18px;">
+    <div class="title-row">
+      <span class="seal-mark">入宫</span>
+      <h1 class="brush-title">宫锁清秋</h1>
+      <span class="seal-mark">开卷</span>
+    </div>
+    <p class="title-sub" style="color:var(--ink2);text-shadow:none;">— 深 宫 权 谋 录 · 百 态 人 生 —</p>
+  </div>
+
+  <div class="card"><div class="ct">一、择入宫线路 <span class="seal">命途</span></div>
+    <div class="grid2">
+      ${ROUTES.map(r=>`<div class="box click ${cd.route===r.id?'sel':''}" onclick="cd.route='${r.id}';renderCreate()">
+        <b style="color:var(--red);font-family:var(--font-title);letter-spacing:1px;font-size:15px;">${r.n}</b><br><span class="small">${r.d}</span>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <div class="card"><div class="ct">二、择身世出身 <span class="seal">门第</span></div>
+    <div class="grid2">
+      ${ORIGINS.map((o,i)=>`<div class="box click ${cd.origin===i?'sel':''}" onclick="cd.origin=${i};cd.base.家世=${o.f}+R(-10,20);renderCreate()">
+        <b style="font-family:var(--font-title);font-size:14px;">${o.n}</b><br><span class="small">${o.d}（家世基础 ${o.f}）</span>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span>三、命盘属性（上限500）</span><button class="btn sm sec" onclick="rollBase();renderCreate()">🎲 重掷命盘</button></div>
+    <div class="grid3">
+      ${KEYS.map(k=>`<div class="box">
+        <div style="display:flex;justify-content:space-between"><span>${k}</span><b style="color:var(--red);font-family:var(--font-title);font-size:15px;">${st[k]}</b></div>
+        <div class="bar"><i style="width:${k==='身高'||k==='体重'?50:C(st[k]/5,0,100)}%"></i></div>
+      </div>`).join('')}
+    </div>
+    <div class="small" style="margin-top:7px;">身高(cm)/体重(斤)为体征，其余属性上限500。</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><span>四、自选特质（剩余点数：<b style="color:var(--red)">${cd.pts}</b>）</span><span class="small">负面特质可 +1 点</span></div>
+    <div class="grid3">
+      ${TRAITS.map((t,i)=>{
+        const on=cd.traits.includes(i);
+        return `<div class="chip ${on?'sel':''}" onclick="selTrait(${i})">
+          <b style="color:${t.b?'var(--red)':'var(--jade)'};font-family:var(--font-title);font-size:14px;">${t.n}</b><br><span class="small">${t.d}</span>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">五、开局自定义宫廷格局与NPC <span class="seal">乾坤</span></div>
+    <div class="grid2">
+      <label class="small">太后：<select id="c_th" class="tb" style="width:100%"><option value="1">健在（慈宁宫礼佛）</option><option value="0">已崩（无人压制）</option></select></label>
+      <label class="small">皇帝性格：<select id="c_em" class="tb" style="width:100%">${['温润腹黑','多疑冷血','昏聩多情','少年英主','病弱傀儡','喜怒无常'].map(x=>`<option>${x}</option>`).join('')}</select></label>
+      <label class="small">中宫皇后：<select id="c_q" class="tb" style="width:100%"><option value="1">有皇后</option><option value="0">中宫虚悬</option></select></label>
+      <label class="small">初始后妃数：<input id="c_con" class="tb" type="number" min="0" max="8" value="3" style="width:100%"></label>
+      <label class="small">NPC总人数：<input id="c_npc" class="tb" type="number" min="4" max="12" value="8" style="width:100%"></label>
+      <label class="small">你的闺名：<input id="c_nm" class="tb" value="${cd.name}" style="width:100%"></label>
+    </div>
+    <div style="text-align:center;margin-top:16px;">
+      <button class="btn gold" style="padding:10px 44px 12px;font-size:18px;letter-spacing:6px;" onclick="startGame()">入 宫 开 局</button>
+    </div>
+  </div>`;
+}
+function selTrait(i){
+  const t=TRAITS[i],idx=cd.traits.indexOf(i);
+  if(idx>=0){cd.traits.splice(idx,1);cd.pts+=t.b?-1:1;}
+  else{
+    const cost=t.b?-1:1;
+    if(cost>0&&cd.pts<cost){toast('点数不足，可选负面特质换点');return;}
+    cd.traits.push(i);cd.pts-=cost;
+  }
+  renderCreate();
+}
+
+/* ============ NPC 生成 ============ */
+function genNPC(role,gender='male',ex={}){
+  const used=new Set((state?.npcs||[]).map(n=>n.n));
+  let name=ex.n;
+  if(!name){
+    for(let i=0;i<60;i++){
+      const x=P(SUR)+P(gender==='male'?MN:FN);
+      if(!used.has(x)&&x!=='谢景行'){name=x;break;}
+    }
+  }
+  if(!name)name=P(SUR)+P(gender==='male'?MN:FN)+'之';
+  return{
+    id:'n_'+Math.random().toString(36).slice(2,7),
+    n:name,g:gender,role,
+    pers:ex.pers||P(PERS),
+    spec:Math.random()<.25?P(SPEC):'',
+    att:{气质:R(100,450),智慧:R(100,450),城府:R(100,450),家世:R(120,480),武艺:R(60,450)},
+    fav:R(10,45),
+    groom:ex.groom??false,
+    robe:ex.robe||P(['#8f2424','#3f7a68','#6b4d7e','#2c4a70','#a6782c','#7a3b4e','#4a4a4a']),
+    inner:ex.inner||P(['这宫里最不缺聪明人，缺的是活到最后的。','你方才那句话，让旁人听去够禁足三月了。','别靠我太近，我身上沾着是非。','若我说能护你一次，你信么？','这深宫里的真心，比夜明珠还稀罕。']),
+    known:false,rank:ex.rank||1,
+    bg:ex.bg||`出身${P(['清河','琅琊','陇西','吴郡','荥阳','颍川'])}氏，${P(['饱读诗书','随父戍边','家道入宫','精通医理'])}。`,
+    ava:svgAva(name+role,gender,ex.robe)
+  };
+}
+function startGame(){
+  const th=$('c_th').value==='1',emP=$('c_em').value,hasQ=$('c_q').value==='1';
+  const conN=C(+$('c_con').value||3,0,8),npcN=C(+$('c_npc').value||8,4,12);
+  cd.name=$('c_nm').value.trim()||'林晚棠';
+  const route=ROUTES.find(r=>r.id===cd.route);
+  const npcs=[];
+  const emp=genNPC('皇帝','male',{n:P(['萧承璟','赫连曜','慕容湛','裴执玉']),pers:emP,groom:true,robe:'#b98b3e',bg:'当朝天子，坐拥四海，心深似海。',inner:'朕坐在这龙椅上，看谁都像戴着面具。'});
+  npcs.push(emp);
+  if(th)npcs.push(genNPC('太后','female',{n:P(['沈氏','崔氏','卢氏'])+'太后',pers:'慈和威严',robe:'#6b4d7e',inner:'哀家什么没见过？你们这些小把戏，且看着罢。'}));
+  if(hasQ)npcs.push(genNPC('皇后·中宫','female',{pers:'笑面藏刀',robe:'#8f2424',inner:'只要本宫还坐在凤位上，尔等终究只是妾。'}));
+  for(let i=0;i<conN;i++)npcs.push(genNPC(P(['贵妃','淑妃','德妃','嫔','贵人']),'female',{rank:R(2,5),inner:P(['恩宠从来都是抢来的。','不狠的人早成了井底枯骨。','若有一日我登高位，定要你们好看。'])}));
+  const grooms=[
+    {r:'太医院院判·太医',n:'温疏砚',robe:'#3f7a68',bg:'医术通神，清冷寡言，袖带苦药香。',in:'脉象浮沉臣一摸便知，姑娘心事太重，该少思虑些。'},
+    {r:'太傅·帝师',n:'裴清晏',robe:'#2c4a70',bg:'两朝帝师，守礼腹黑。',in:'规矩是写给弱者看的，这宫里的规矩，从来如此。'},
+    {r:'镇北将军',n:'霍长赢',robe:'#7a3b4e',bg:'手握重兵，少年封将。',in:'宫闱软刀子更狠，你若怕，便站我身后。'},
+    {r:'摄政王',n:'萧怀瑾',robe:'#4a4a4a',bg:'权倾朝野皇叔，喜怒不形于色。',in:'江山姓什么不重要，重要的是谁执棋。'},
+    {r:'暗卫统领',n:'闻人止戈',robe:'#2f5d62',bg:'行踪成谜，身手深不可测。',in:'这宫里最干净的人，反倒最危险。'},
+    {r:'异国世子',n:'赫连既白',robe:'#a6782c',bg:'北境质子，隐忍藏锋。',in:'中原茶太淡，不如草原马奶酒烈，就像中原人心。'}
+  ].sort(()=>Math.random()-.5);
+  const need=Math.max(4,npcN-npcs.length);
+  for(let i=0;i<need&&i<grooms.length;i++){
+    const g=grooms[i];
+    npcs.push(genNPC(g.r,'male',{n:g.n,robe:g.robe,bg:g.bg,inner:g.in,groom:true,pers:P(['清冷孤傲','温润腹黑','外柔内刚'])}));
+  }
+  while(npcs.length<npcN)npcs.push(genNPC(P(['掌事宫女','御前总管','禁军教头','太医']),Math.random()<.5?'female':'male'));
+
+  state={
+    route:cd.route,routeName:route.n,origin:ORIGINS[cd.origin].n,name:cd.name,
+    age:16,year:1,month:1,xun:1,day:1,
+    rank:route.t,lv:1,stats:calcStats(),traits:cd.traits.map(i=>TRAITS[i].n),
+    money:80+(cd.origin===4?200:0),rep:10,favEmp:20,hp:85,
+    preg:false,pregM:0,children:[],npcs,loc:'palace',
+    chIdx:0,path:'',used:[],logs:[`【开局】${cd.name}以${ORIGINS[cd.origin].n}身份，踏上${route.n}。`],
+    ended:false,endless:false,
+    ava:svgAva(cd.name+cd.route,'female','#8f2424')
+  };
+  save(0);
+  $('create').style.display='none';
+  $('shell').style.display='flex';
+  $('nav').style.display='grid';
+  go('home');
+}
+
+/* ============ 时间与事件 ============ */
+function adv(u){
+  if(state.ended&&!state.endless)return;
+  if(u==='plot'){trigPlot();return;}
+  let days=u==='day'?1:u==='xun'?10:30;
+  for(let d=0;d<days;d++){
+    state.day++;
+    if(state.day>10){state.day=1;state.xun++;}
+    if(state.xun>3){state.xun=1;state.month++;}
+    if(state.month>12){state.month=1;state.year++;state.age++;yearTick();}
+  }
+  if(state.preg){state.pregM+=days/30;if(state.pregM>=10)birth();}
+  if(Math.random()<(u==='day'?.5:.8))randEvent();
+  state.hp=C(state.hp+(u==='day'?1:3),0,100);
+  save(0);render();
+}
+function yearTick(){
+  const k=P(['气质','外貌','城府','智慧','琴艺','棋艺','诗书','丹青','女红','舞蹈','心计']);
+  state.stats[k]=C(state.stats[k]+R(2,6),0,MAX);
+  state.stats.体重=C(state.stats.体重+R(-2,3),35,90);
+  state.logs.push(`【岁时】贞元${state.year}年，年岁渐长，${k}略有精进。`);
+}
+function randEvent(){
+  let pool=EVT.filter(e=>!state.used.includes(e));
+  if(!pool.length){state.used=[];pool=EVT;}
+  const ev=P(pool);state.used.push(ev);
+  const loc=LOCS.find(l=>l.id===state.loc);
+  const txt=`${P(WEA)}时分，${loc.n}——${ev}。`;
+  const eff=[];
+  const keys=['气质','外貌','城府','智慧','心计','诗书','琴艺','骑射','女红'];
+  const cnt=R(1,2);
+  for(let i=0;i<cnt;i++){
+    const k=P(keys),v=R(-3,8);
+    state.stats[k]=C(state.stats[k]+v,0,MAX);
+    eff.push(`${k}${v>=0?'+':''}${v}`);
+  }
+  if(Math.random()<.3){const m=R(5,25);state.money+=m;eff.push(`银两+${m}`);}
+  if(Math.random()<.2){const h=R(-8,-2);state.hp=C(state.hp+h,0,100);eff.push(`康健${h}`);}
+  state.logs.push(`【奇遇】${txt}（${eff.join('，')}）`);
+  modal(`<h3>📜 偶发奇遇</h3>
+    <div class="story">${txt}</div>
+    <div class="divider">— 结 果 —</div>
+    <div class="story" style="color:var(--red)">${eff.join(' · ')}</div>
+    <div class="btn-row"><button class="btn" onclick="closeMod();render()">知道了</button></div>`);
+}
+
+/* ============ 主线与结局 ============ */
+function trigPlot(){
+  const chs=PLOTS[state.route];
+  if(state.chIdx>=chs.length){toast('本线主线已完结，可无限养成或传代');return;}
+  const ch=chs[state.chIdx];
+  const show=txt=>{
+    modal(`<h3>📜 ${ch.t}</h3>
+      <div class="story">${txt}</div>
+      <div class="small">当前路径：${state.path||'初始'}</div>
+      <div class="divider">— 请 择 其 一 —</div>
+      ${ch.c.map((c,i)=>`<button class="ch" onclick="pickPlot(${i},'${'ABC'[i]}')"><b>${'ABC'[i]}.</b> ${c[0]}</button>`).join('')}`);
+  };
+  if(cfg.api&&cfg.apiPlot&&cfg.key){
+    callAI(`古风宫斗主线扩写约150字，保留原意不改选项：${ch.t}｜${ch.x}`)
+      .then(t=>show(ch.x+'\n\n'+t)).catch(()=>show(ch.x));
+  }else show(ch.x);
+}
+function pickPlot(i,l){
+  const ch=PLOTS[state.route][state.chIdx],c=ch.c[i];
+  Object.keys(c[1]).forEach(k=>{state.stats[k]=C(state.stats[k]+c[1][k],0,MAX);});
+  state.path+=l;state.chIdx++;
+  state.logs.push(`【主线】${ch.t}择${l}：${c[0]}`);
+  if(state.chIdx>=PLOTS[state.route].length)ending();
+  else{closeMod();toast(`已择 ${l}，主线推进`);save(0);render();}
+}
+function ending(){
+  const hasKid=state.children.length>0;
+  const high=(state.stats.城府+state.stats.智慧)>450;
+  const be=(state.path.endsWith('C')&&!hasKid&&!high)||state.hp<20;
+  const suf=['凤仪天下','权倾六宫','青灯古佛','冷宫余生','血染宫墙','归隐山林','塞外孤鸿','垂帘听政','鱼死网破','九族皆诛','半壁江山','金屋藏娇','白首不离','万骨枯荣'];
+  const title=`【${state.routeName}·${state.path}】${suf[hstr(state.route+state.path)%suf.length]}`;
+  const txt=be
+    ?`贞元${state.year}年，${state.name}因权谋倾轧、圣眷不再，终在冷宫香消玉殒，一代红颜化作宫墙下尘土。`
+    :hasKid&&high
+      ?`贞元${state.year}年，${state.name}凭子嗣傍身、城府深不可测，登顶九重，执掌凤印，天下权柄尽在掌中。`
+      :`贞元${state.year}年，${state.name}历经风波全身而退，晋位贵妃/一品诰命，笑看风云。`;
+  state.ended=true;
+  state.logs.push(`【结局】${title}`);
+  modal(`<h3>🏁 结局达成 · ${be?'BE':'圆满'}</h3>
+    <div class="story"><b>${title}</b></div>
+    <div class="story">${txt}</div>
+    <div class="small">已收录结局编号：${hstr(title)%100+1} / 100+</div>
+    <div class="divider">— 后 续 —</div>
+    <div class="btn-row">
+      ${!be?`<button class="btn gold" onclick="state.endless=true;state.ended=false;closeMod();render()">开启无限年养成</button>`:''}
+      <button class="btn sec" onclick="closeMod();render()">留局查看</button>
+      <button class="btn sec" onclick="openSettings()">设置</button>
+    </div>`);
+  save(0);
+}
+
+/* ============ 五子棋 ============ */
+let gm=null,gmCb=null;
+function openGomoku(cb){
+  gmCb=cb;
+  const n=11,cs=28;
+  gm={n,cs,b:Array.from({length:n},()=>Array(n).fill(0)),over:0};
+  modal(`<h3>♟ 五子棋 · 定成败</h3>
+    <div class="small">你执黑先行，五子连珠即胜。胜负将影响本次行动结果。</div>
+    <div style="text-align:center;margin-top:10px;"><canvas id="gmc" width="${n*cs}" height="${n*cs}"></canvas></div>
+    <div id="gmm" class="story" style="text-align:center;color:var(--red)">轮到你落子</div>
+    <div class="btn-row" style="justify-content:center;">
+      <button class="btn sec sm" onclick="closeMod();if(gmCb)gmCb(false)">认输放弃</button>
+    </div>`);
+  drawGM();
+  $('gmc').onclick=e=>{
+    if(gm.over)return;
+    const rc=$('gmc').getBoundingClientRect();
+    const x=Math.floor((e.clientX-rc.left)*(gm.n*gm.cs/rc.width)/gm.cs);
+    const y=Math.floor((e.clientY-rc.top)*(gm.n*gm.cs/rc.height)/gm.cs);
+    if(x<0||y<0||x>=gm.n||y>=gm.n||gm.b[y][x])return;
+    gm.b[y][x]=1;
+    if(win(x,y,1)){gm.over=1;drawGM();$('gmm').textContent='你胜了！行动大获成功';setTimeout(()=>{closeMod();gmCb&&gmCb(true);},650);return;}
+    aiGM();drawGM();
+  };
+}
+function drawGM(){
+  const c=$('gmc'),ctx=c.getContext('2d'),{n,cs,b}=gm;
+  ctx.fillStyle='#e8cf9b';ctx.fillRect(0,0,c.width,c.height);
+  ctx.strokeStyle='#7a5a2e';ctx.lineWidth=1;
+  for(let i=0;i<n;i++){
+    ctx.beginPath();ctx.moveTo(cs/2,cs/2+i*cs);ctx.lineTo(c.width-cs/2,cs/2+i*cs);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cs/2+i*cs,cs/2);ctx.lineTo(cs/2+i*cs,c.height-cs/2);ctx.stroke();
+  }
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(b[y][x]){
+    ctx.beginPath();ctx.arc(cs/2+x*cs,cs/2+y*cs,cs*.38,0,7);
+    ctx.fillStyle=b[y][x]===1?'#221a14':'#f5efe2';ctx.fill();
+    ctx.strokeStyle='#3b2d20';ctx.stroke();
+  }
+}
+function win(x,y,p){
+  const d=[[1,0],[0,1],[1,1],[1,-1]],b=gm.b,n=gm.n;
+  for(const[dx,dy]of d){
+    let c=1;
+    for(const s of[1,-1]){
+      let nx=x+dx*s,ny=y+dy*s;
+      while(nx>=0&&ny>=0&&nx<n&&ny<n&&b[ny][nx]===p){c++;nx+=dx*s;ny+=dy*s;}
+    }
+    if(c>=5)return 1;
+  }
+  return 0;
+}
+function aiGM(){
+  const b=gm.b,n=gm.n;let best=null,bs=-1;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!b[y][x]){
+    let s=Math.random()*.3+evG(x,y,1)*1.5+evG(x,y,2)*1.2;
+    if(s>bs){bs=s;best={x,y};}
+  }
+  if(best){
+    b[best.y][best.x]=2;
+    if(win(best.x,best.y,2)){
+      gm.over=1;
+      $('gmm').textContent='对手险胜，本次行动受挫……';
+      setTimeout(()=>{closeMod();gmCb&&gmCb(false);},650);
+    }
+  }
+}
+function evG(x,y,p){
+  const b=gm.b,n=gm.n,d=[[1,0],[0,1],[1,1],[1,-1]];let sc=0;
+  for(const[dx,dy]of d){
+    let c=1;
+    for(const s of[1,-1]){
+      let nx=x+dx*s,ny=y+dy*s;
+      while(nx>=0&&ny>=0&&nx<n&&ny<n&&b[ny][nx]===p){c++;nx+=dx*s;ny+=dy*s;}
+    }
+    if(c>=4)sc+=100;else if(c===3)sc+=12;else if(c===2)sc+=2;
+  }
+  return sc;
+}
+
+/* ============ 大富翁 ============ */
+let lu=null,luCb=null;
+const LC=[['起步','平安入宫'],['赏赐','银两+20'],['机遇','才学+8'],['暗礁','心计+5'],['风雅','琴艺+6'],['贵人','圣眷+10'],['陷阱','康健-8'],['奇遇','城府+8'],['竞技','骑射+10'],['终点','大成']];
+function openLudo(cb){
+  luCb=cb;lu={p1:0,p2:0,over:0};
+  modal(`<h3>🎲 行宫大富翁</h3>
+    <div class="small">你与对手轮流掷骰前进，先抵终点者胜出，直接影响行动成败。</div>
+    <div id="lub" class="grid3" style="margin:9px 0;"></div>
+    <div id="lum" class="box">轮到你了，掷骰吧</div>
+    <div class="btn-row" style="justify-content:center;margin-top:10px;">
+      <button class="btn gold" id="lubtn" onclick="rollLudo()">🎲 掷骰子</button>
+    </div>`);
+  drawLudo();
+}
+function drawLudo(){
+  $('lub').innerHTML=LC.map((c,i)=>`
+    <div class="box" style="${lu.p1===i?'border-color:var(--red);background:#fff0d8;box-shadow:0 0 0 2px rgba(143,36,36,.25)':lu.p2===i?'border-color:var(--gold);background:#fff7e3':''}">
+      <b>${c[0]}</b><br><span class="small">${c[1]}</span>
+    </div>`).join('');
+}
+function rollLudo(){
+  if(lu.over)return;
+  const d=R(1,6);
+  lu.p1=Math.min(9,lu.p1+d);drawLudo();
+  $('lum').textContent=`你掷出 ${d}，走到【${LC[lu.p1][0]}】：${LC[lu.p1][1]}`;
+  if(lu.p1>=9){
+    lu.over=1;$('lum').textContent='你率先抵达终点，行动大成！';
+    setTimeout(()=>{closeMod();luCb&&luCb(true);},750);return;
+  }
+  $('lubtn').disabled=true;
+  setTimeout(()=>{
+    const d2=R(1,6);
+    lu.p2=Math.min(9,lu.p2+d2);drawLudo();
+    $('lum').textContent=`对手掷出 ${d2}，走到【${LC[lu.p2][0]}】：${LC[lu.p2][1]}`;
+    if(lu.p2>=9){
+      lu.over=1;$('lum').textContent='对手抢先抵达终点，行动受阻……';
+      setTimeout(()=>{closeMod();luCb&&luCb(false);},750);
+    }else $('lubtn').disabled=false;
+  },560);
+}
+
+/* ============ 宫斗 / 侍寝 / 晋升 / 生子 ============ */
+function scheme(id,type){
+  const t=state.npcs.find(n=>n.id===id);if(!t)return;
+  const cost=type==='毒'?35:20;
+  if(state.money<cost){toast('银两不足');return;}
+  const base=(state.stats.城府*.35+state.stats.智慧*.25+state.stats.心计*.25+state.stats.家世*.1)/3.5;
+  const res=(t.att.城府*.3+t.att.智慧*.3+t.att.家世*.2)/4.5;
+  const chance=C(Math.round(35+base-res+(state.traits.includes('玲珑心窍')?8:0)+(state.traits.includes('百毒不侵')&&type==='毒'?10:0)),10,92);
+  state.money-=cost;
+  const roll=R(1,100),ok=roll<=chance;
+  if(ok){
+    t.rank=Math.max(0,(t.rank||1)-1);t.fav=Math.max(0,t.fav-30);
+    state.rep+=5;
+    state.stats.城府=C(state.stats.城府+5,0,MAX);
+    state.stats.心计=C(state.stats.心计+4,0,MAX);
+    state.logs.push(`【宫斗】对${t.n}${type==='毒'?'下毒':'栽赃'}成功（成算${chance}%，掷${roll}）`);
+    modal(`<h3>⚔️ 宫斗得手</h3>
+      <div class="story">你暗中布局，对<b>${t.n}</b>施以${type==='毒'?'毒计':'栽赃构陷'}（成算${chance}%，掷出${roll}）。</div>
+      <div class="story" style="color:var(--red)">神不知鬼不觉，对方失宠遭贬，你城府与心计更进一层。银两 -${cost}。</div>
+      <button class="btn" onclick="closeMod();render()">收手静观其变</button>`);
+  }else{
+    state.rep=Math.max(0,state.rep-15);
+    state.favEmp=Math.max(0,state.favEmp-12);
+    state.hp=C(state.hp-10,0,100);
+    state.logs.push(`【宫斗】对${t.n}${type==='毒'?'下毒':'栽赃'}败露！`);
+    modal(`<h3>⚠️ 宫斗败露</h3>
+      <div class="story">你欲对<b>${t.n}</b>${type==='毒'?'下毒':'栽赃'}（成算${chance}%，掷出${roll}），被其心腹察觉告发！</div>
+      <div class="story" style="color:var(--red)">圣眷 -12，声望 -15，康健 -10。再失手恐有冷宫之祸。</div>
+      <button class="btn" onclick="closeMod();render()">伏低做小暂避锋芒</button>`);
+  }
+  save(0);
+}
+function promote(){
+  if(state.lv>=4&&state.children.length===0){toast('妃位以上须有子嗣傍身方可晋升！');return;}
+  const cost=40+state.lv*20;
+  if(state.money<cost){toast(`打点六宫需银两 ${cost} 两`);return;}
+  state.money-=cost;state.lv++;
+  const rn=['答应','常在','贵人','嫔','妃','贵妃','皇贵妃','皇后'];
+  state.rank=rn[Math.min(state.lv,rn.length-1)];
+  state.stats.气质=C(state.stats.气质+15,0,MAX);
+  state.stats.家世=C(state.stats.家世+10,0,MAX);
+  state.logs.push(`【晋升】圣旨下，晋位为${state.rank}！`);
+  modal(`<h3>👑 晋升之喜</h3>
+    <div class="story">银钱开道、贤名加身，你终于晋位为<b>${state.rank}</b>！</div>
+    <div class="small">当前位分等级：${state.lv} · 消耗银两 ${cost} 两</div>
+    <button class="btn" onclick="closeMod();render()">谢恩领旨</button>`);
+  save(0);
+}
+function serve(){
+  const emp=state.npcs.find(n=>n.role==='皇帝');if(!emp)return;
+  const charm=state.stats.外貌*.35+state.stats.气质*.35+state.stats.舞蹈*.15+state.stats.琴艺*.15;
+  const chance=C(Math.round(30+charm/4+state.favEmp*.3),15,92);
+  const roll=R(1,100);
+  if(roll<=chance){
+    state.favEmp=C(state.favEmp+R(8,18),0,100);
+    emp.fav+=10;
+    if(!state.preg&&Math.random()<.35){state.preg=true;state.pregM=0;toast('太医诊出喜脉！');}
+    state.logs.push(`【侍寝】得帝垂青（成算${chance}%），圣眷大增。`);
+    modal(`<h3>🌙 承宠</h3>
+      <div class="story">红烛摇曳，龙涎香暖。陛下执你之手，眼中多了几分真切（成算${chance}%，掷出${roll}）。</div>
+      <div class="story" style="color:var(--red)">圣眷提升${state.preg?'，且已怀有龙嗣！':''}</div>
+      <button class="btn" onclick="closeMod();render()">谢恩</button>`);
+  }else{
+    state.favEmp=Math.max(0,state.favEmp-5);
+    modal(`<h3>🌙 未得召见</h3>
+      <div class="story">陛下政务繁忙或去了别宫，你独对孤灯（成算${chance}%，掷出${roll}）。</div>
+      <button class="btn" onclick="closeMod();render()">退下</button>`);
+  }
+  save(0);
+}
+function birth(){
+  state.preg=false;state.pregM=0;
+  const isBoy=Math.random()<.5,g=isBoy?'皇子':'公主';
+  const father=state.npcs.find(n=>n.role==='皇帝');
+  const kid={
+    n:P(SUR)+P(isBoy?MN:FN),g,age:1,
+    att:{气质:C(Math.round((state.stats.气质+(father?father.att.气质:200))/2+R(-20,20)),50,450),智慧:R(120,380)},
+    ava:svgAva(Date.now()+Math.random(),isBoy?'male':'female','#8f2424')
+  };
+  state.children.push(kid);
+  state.rep+=15;
+  state.logs.push(`【添丁】诞下${g}：${kid.n}`);
+  modal(`<h3>👶 喜添龙嗣</h3>
+    <div class="story">十月怀胎，你诞下一名${g}，取名<b>${kid.n}</b>。母凭子贵，你在宫中根基更稳。</div>
+    <button class="btn" onclick="closeMod();render()">看看孩儿</button>`);
+  save(0);
+}
+
+/* ============ NPC 互动 / 占卜 ============ */
+function petNPC(id){
+  const n=state.npcs.find(x=>x.id===id);if(!n)return;
+  const acts=['轻轻抚了抚发顶','指尖拂过衣领','碰了碰手背','顺了顺鬓发'];
+  const reas=[
+    `${n.n}身形微僵，耳尖泛红：「……姑娘请自重。」（好感+5）`,
+    `${n.n}没有躲开，反而低声道：「这宫里，肯这样待我的没几个。」（好感+8）`,
+    `${n.n}眼睫轻颤，别过脸去，却悄悄把袖角往你这边挪了半寸。（好感+6）`,
+    `${n.n}神色微冷，退后半步：「有人在看，姑娘莫要胡闹。」（好感+2）`
+  ];
+  const d=R(2,8);
+  n.fav=C(n.fav+d,0,100);
+  state.logs.push(`【交互】${acts[R(0,3)]}${n.n}，好感+${d}`);
+  modal(`<h3>🖐 指尖微触 · ${n.n}</h3>
+    <div class="story">${P(reas)}</div>
+    <div class="small">当前好感：${n.fav}</div>
+    <div class="btn-row"><button class="btn sec" onclick="closeMod();render()">收回手</button></div>`);
+  save(0);
+}
+function talkNPC(id){
+  const n=state.npcs.find(x=>x.id===id);if(!n)return;
+  const say=[
+    `「${n.inner}」`,
+    `「这宫里风大，你站得离我近些也无妨。」`,
+    `「你今日气色不错，倒像是藏着什么事。」`,
+    `「听说中宫那边又不安生了，你少去凑热闹。」`,
+    `「${state.name}，你比初见时沉得住气了。」`
+  ];
+  const txt=P(say);
+  const show=(t,voice)=>{
+    modal(`<h3>💬 ${n.n}</h3>
+      <div class="story">${t}</div>
+      ${voice?`<div class="box" style="color:var(--red)">💭 心声：${voice}</div>`:''}
+      <div class="btn-row">
+        <button class="btn sec sm" onclick="petNPC('${n.id}')">🖐 轻抚</button>
+        <button class="btn sm" onclick="closeMod();render()">告辞</button>
+      </div>`);
+  };
+  if(cfg.api&&cfg.apiNpc&&cfg.key){
+    callAI(`你是${n.n}，${n.role}，性格${n.pers}。用一句古风台词回应用户走近，不要超过40字。`)
+      .then(t=>show(`「${t}」`,n.known?n.inner:'')).catch(()=>show(txt,n.known?n.inner:''));
+  }else show(txt,n.known?n.inner:'');
+  n.fav=C(n.fav+R(2,6),0,100);
+  save(0);
+}
+function divine(){
+  if(state.money<10){toast('香火钱不足10两');return;}
+  state.money-=10;
+  const n=P(state.npcs);n.known=true;
+  modal(`<h3>🔮 玄清观 · 窥探天机</h3>
+    <div class="story">檀香缭绕，老道闭目掐指：「你与<b>${n.n}</b>（${n.role}）尘缘未了。其心声为——」</div>
+    <div class="box" style="color:var(--red)">💭 ${n.inner}</div>
+    <div class="story">老道又言：「近期${P(['恐有小人构陷','宜静养待时','红鸾星动','有一场口舌是非','得贵人暗中相助'])}。」</div>
+    <button class="btn" onclick="closeMod();render()">谢过道长</button>`);
+  state.logs.push(`【占卜】窥得${n.n}心声。`);
+  save(0);
+}
+function doAct(locId,actIdx){
+  const loc=LOCS.find(l=>l.id===locId);if(!loc)return;
+  state.loc=locId;
+  const act=loc.acts[actIdx];
+  const useGame=Math.random()<0.5;
+  const finish=ok=>{
+    const bonus=ok?R(4,10):R(1,4);
+    const map={
+      palace:['气质','心计'],ci:['气质','家世'],garden:['外貌','琴艺'],pool:['琴艺','诗书'],
+      lib:['诗书','智慧'],work:['女红','心计'],med:['智慧','城府'],astro:['心计','智慧'],
+      market:['家世','城府'],arena:['骑射','气质'],cold:['城府','心计'],study:['诗书','丹青']
+    };
+    const k=P(map[locId]||['气质','心计']);
+    state.stats[k]=C(state.stats[k]+bonus,0,MAX);
+    if(locId==='market')state.money+=ok?R(10,30):R(2,6);
+    state.logs.push(`【行动】于${loc.n}${act}，${k}+${bonus}${ok?'（大成）':'（尚可）'}`);
+    toast(`${act}完成：${k}+${bonus}`);
+    save(0);render();
+  };
+  if(useGame&&Math.random()<.5)openGomoku(finish);
+  else if(useGame)openLudo(finish);
+  else finish(true);
+}
+
+/* ============ API ============ */
+async function callAI(prompt){
+  const r=await fetch(cfg.url,{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Authorization':'Bearer '+cfg.key},
+    body:JSON.stringify({model:cfg.model,messages:[{role:'user',content:prompt}],max_tokens:180})
+  });
+  const d=await r.json();
+  return d.choices?.[0]?.message?.content?.trim()||'';
+}
+
+/* ============ 视图渲染 ============ */
+function go(v){view=v;render();}
+function render(){
+  const loc=LOCS.find(l=>l.id===state.loc)||LOCS[0];
+  $('timebar').innerHTML=`
+    <span>贞元<b>${state.year}</b>年 ${state.month}月${state.xun}旬${state.day}日 · <b>${state.age}</b>岁 · ${state.rank}</span>
+    <span>💰${state.money}两 · 圣眷${state.favEmp} · 声望${state.rep} · 康健${state.hp}${state.preg?' · <b style="color:var(--red)">有孕</b>':''}</span>
+    <span class="tb-btns">
+      <button class="tb" onclick="adv('day')">+1日</button>
+      <button class="tb" onclick="adv('xun')">+1旬</button>
+      <button class="tb" onclick="adv('month')">+1月</button>
+      <button class="tb gold" onclick="adv('plot')">跳转主线</button>
+    </span>`;
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+  const v=$('view');
+
+  if(view==='home'){
+    v.innerHTML=`
+    <div class="card">
+      <div style="display:flex;gap:14px;align-items:center;">
+        <div class="portrait-frame"><div class="inner">${state.ava}</div></div>
+        <div style="flex:1;">
+          <div style="font-size:18px;color:var(--red);letter-spacing:2px;font-weight:700;font-family:var(--font-title);">${state.name}</div>
+          <div style="margin:4px 0;">
+            <span class="tag r">${state.routeName}</span>
+            <span class="tag">${state.origin}</span>
+            <span class="tag g">${state.rank}</span>
+          </div>
+          <div class="small">特质：${state.traits.join('、')||'无'}</div>
+          <div class="small">私房 ${state.money} 两 · 子嗣 ${state.children.length} · 主线 ${state.chIdx}/${PLOTS[state.route].length}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ct">属性总览 <span class="seal">上限500</span></div>
+      <div class="grid3">
+        ${KEYS.map(k=>`<div class="box">
+          <div style="display:flex;justify-content:space-between"><span>${k}</span><b style="color:var(--red);font-family:var(--font-title);font-size:15px;">${state.stats[k]}</b></div>
+          <div class="bar"><i style="width:${k==='身高'||k==='体重'?50:C(state.stats[k]/5,0,100)}%"></i></div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ct">当前所在：${loc.i} ${loc.n}</div>
+      <div class="btn-row">
+        <button class="btn" onclick="serve()">🌙 侍寝承宠</button>
+        <button class="btn gold" onclick="promote()">👑 打点晋升</button>
+        <button class="btn sec" onclick="divine()">🔮 占卜（10两）</button>
+      </div>
+      <div class="hr"></div>
+      ${loc.acts.map((a,i)=>`
+        <button class="act" onclick="doAct('${loc.id}',${i})">
+          <div class="ico">${loc.i}</div>
+          <div><b>${a}</b><br><span class="small">提升属性 · 随机触发奇遇或小游戏</span></div>
+        </button>`).join('')}
+    </div>`;
+  }
+  else if(view==='map'){
+    v.innerHTML=`
+    <div class="card">
+      <div class="ct">宫城舆图 · 十二去处 <span class="seal">行迹</span></div>
+      <div class="grid2">
+        ${LOCS.map(l=>`
+          <div class="box click ${state.loc===l.id?'sel':''}" onclick="state.loc='${l.id}';toast('已前往 ${l.n}');render()">
+            <b>${l.i} ${l.n}</b><br><span class="small">${l.acts.join(' / ')}</span>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  }
+  else if(view==='npc'){
+    v.innerHTML=`
+    <div class="card">
+      <div class="ct">宫中人物 · 好感与心声 <span class="seal">共${state.npcs.length}人</span></div>
+      ${state.npcs.map(n=>`
+        <div class="npc" onclick="talkNPC('${n.id}')">
+          <div class="ava">${n.ava}</div>
+          <div style="flex:1;">
+            <b style="font-size:15px;font-family:var(--font-title);">${n.n}</b>
+            <span class="tag r">${n.role}</span>
+            ${n.groom?'<span class="tag g">可攻略</span>':''}
+            ${n.spec?`<span class="tag">${n.spec}</span>`:''}
+            <br>
+            <span class="small">性格：${n.pers} · 好感：${n.fav} ${n.known?'· 💭'+n.inner.slice(0,12)+'…':''}</span>
+            <div class="bar"><i style="width:${n.fav}%"></i></div>
+          </div>
+        </div>`).join('')}
+    </div>`;
+  }
+  else if(view==='intrigue'){
+    const targets=state.npcs.filter(n=>n.role!=='皇帝');
+    const base=(state.stats.城府*.35+state.stats.智慧*.25+state.stats.心计*.25+state.stats.家世*.1)/3.5;
+    v.innerHTML=`
+    <div class="card">
+      <div class="ct">⚔️ 宫斗暗局 · 下毒 / 栽赃 <span class="seal">慎行</span></div>
+      <div class="box" style="margin-bottom:10px;">
+        成算由【城府+智慧+心计+家世】对抗对方属性决定。失败将降圣眷、损声望与康健。
+      </div>
+      ${targets.map(t=>{
+        const res=(t.att.城府*.3+t.att.智慧*.3+t.att.家世*.2)/4.5;
+        const ch=C(Math.round(35+base-res),10,92);
+        return `<div class="box" style="margin-bottom:9px;">
+          <b>${t.n}</b> <span class="tag r">${t.role}</span> 好感${t.fav}<br>
+          <span class="small">预估成算约 <b style="color:var(--red)">${ch}%</b></span>
+          <div class="btn-row">
+            <button class="btn sm" onclick="scheme('${t.id}','毒')">☠️ 下毒（35两）</button>
+            <button class="btn sm sec" onclick="scheme('${t.id}','栽赃')">📜 栽赃（20两）</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+  else if(view==='plot'){
+    const chs=PLOTS[state.route];
+    v.innerHTML=`
+    <div class="card">
+      <div class="ct">📜 ${state.routeName}主线 <span class="seal">${state.chIdx}/${chs.length}</span></div>
+      <div class="story">当前路径：<b>${state.path||'尚未选择'}</b></div>
+      ${state.chIdx<chs.length
+        ? `<button class="btn gold" onclick="trigPlot()">推进当前章节：${chs[state.chIdx].t}</button>`
+        : `<div class="box">本线主线已完结。</div>`}
+      <div style="margin-top:12px;">
+        ${chs.map((c,i)=>`<div class="box" style="margin-bottom:6px;opacity:${i<=state.chIdx?1:.45}">${i+1}. ${c.t}</div>`).join('')}
+      </div>
+    </div>`;
+  }
+  else if(view==='family'){
+    v.innerHTML=`
+    <div class="card">
+      <div class="ct">🌿 族谱与子嗣传代 <span class="seal">血脉</span></div>
+      <div class="box" style="margin-bottom:10px;">
+        <b style="color:var(--red);font-family:var(--font-title);font-size:16px;">${state.name}</b>（${state.origin}） · 位分 ${state.rank}<br>
+        <span class="small">基因：气质 ${state.stats.气质} · 外貌 ${state.stats.外貌} · 智慧 ${state.stats.智慧}</span>
+      </div>
+      ${state.children.length
+        ? state.children.map(k=>`
+          <div class="npc">
+            <div class="ava">${k.ava}</div>
+            <div><b style="font-family:var(--font-title);">${k.n}</b>（${k.g} · ${k.age}岁）<br>
+            <span class="small">继承气质 ${k.att.气质} · 智慧 ${k.att.智慧}</span></div>
+          </div>`).join('')
+        : `<div class="box">暂无子嗣。侍寝承宠后有机会怀孕诞下龙嗣；妃位以上晋升须有子嗣傍身。</div>`}
+      <div class="btn-row">
+        <button class="btn sec sm" onclick="toast('诞下子嗣并成年后可开启传代模式')">传代模式说明</button>
+      </div>
+    </div>`;
+  }
+  else if(view==='log'){
+    v.innerHTML=`
+    <div class="card">
+      <div class="ct">📖 宫闱纪事 <span class="seal">已触发${state.used.length}种奇遇</span></div>
+      ${state.logs.slice().reverse().map(l=>`<div class="box" style="margin-bottom:6px;">${l}</div>`).join('')}
+    </div>`;
+  }
+}
+
+/* ============ 弹窗 / 设置 / 存档 ============ */
+function modal(h){
+  $('mod').innerHTML=`<button class="close" onclick="closeMod()">×</button>`+h;
+  $('mask').classList.add('show');
+}
+function closeMod(){$('mask').classList.remove('show');}
+function openSettings(){
+  const ts=['朱墙金瓦','墨染山河','烟雨青瓷','紫宸流金','夜阑烛影'];
+  const tv=['','ink','jade','purple','night'];
+  modal(`<h3>⚙ 设置</h3>
+    <div class="box" style="margin-bottom:9px;">
+      UI主题：${ts.map((t,i)=>`<button class="btn sm ${cfg.theme===tv[i]?'gold':'sec'}" onclick="cfg.theme='${tv[i]}';applyCfg();openSettings()">${t}</button>`).join(' ')}
+    </div>
+    <div class="box" style="margin-bottom:9px;">
+      字体大小：<input type="range" min="13" max="20" value="${cfg.fs}" oninput="cfg.fs=+this.value;applyCfg()"> ${cfg.fs}px
+    </div>
+    <div class="box" style="margin-bottom:9px;">
+      BGM音量：<input type="range" min="0" max="1" step="0.05" value="${cfg.vol}" oninput="cfg.vol=+this.value;applyCfg()"> ${Math.round(cfg.vol*100)}%
+    </div>
+    <div class="box" style="margin-bottom:9px;">
+      API接入（可选，不接也可完整游玩）：<br>
+      <label class="small"><input type="checkbox" ${cfg.api?'checked':''} onchange="cfg.api=this.checked;applyCfg()"> 启用AI</label>
+      <label class="small"><input type="checkbox" ${cfg.apiPlot?'checked':''} onchange="cfg.apiPlot=this.checked;applyCfg()"> 主线AI扩写</label>
+      <label class="small"><input type="checkbox" ${cfg.apiNpc?'checked':''} onchange="cfg.apiNpc=this.checked;applyCfg()"> NPC对话AI</label><br>
+      <input id="ai_u" class="tb" value="${cfg.url}" style="width:100%;margin:3px 0;" placeholder="API地址">
+      <input id="ai_k" class="tb" value="${cfg.key}" style="width:100%;margin:3px 0;" placeholder="API Key">
+      <input id="ai_m" class="tb" value="${cfg.model}" style="width:100%;margin:3px 0;" placeholder="模型名">
+      <button class="btn sm gold" onclick="cfg.url=$('ai_u').value;cfg.key=$('ai_k').value;cfg.model=$('ai_m').value;applyCfg();toast('API配置已保存');openSettings()">保存API</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn sec" onclick="save(1)">💾 保存进度</button>
+      <button class="btn sec" onclick="load()">📂 读取进度</button>
+      <button class="btn" onclick="if(confirm('确定重新开局？当前进度将清空。')){localStorage.removeItem(SAVE);location.reload();}">🔄 重新开局</button>
+      <button class="btn sec" onclick="closeMod()">关闭</button>
+    </div>`);
+}
+function save(t){
+  if(state)localStorage.setItem(SAVE,JSON.stringify(state));
+  if(t)toast('进度已保存');
+}
+function load(){
+  try{
+    const s=JSON.parse(localStorage.getItem(SAVE));
+    if(s){
+      state=s;
+      $('create').style.display='none';
+      $('shell').style.display='flex';
+      $('nav').style.display='grid';
+      render();
+      toast('读档成功');
+    }
+  }catch(e){toast('暂无存档');}
+}
+
+/* ============ 启动 ============ */
+applyCfg();
+(function boot(){
+  try{
+    const s=JSON.parse(localStorage.getItem(SAVE));
+    if(s&&s.name){
+      state=s;
+      $('create').style.display='none';
+      $('shell').style.display='flex';
+      $('nav').style.display='grid';
+      render();
+      return;
+    }
+  }catch(e){}
+  renderCreate();
+})();
+</script>
+</body>
+</html>
